@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>סידור עדות המזרח - מנחה וערבית</title>
+    <meta name="description" content="סידור תפילה מודרני מותאם לנייד לנוסח עדות המזרח כולל זמני היום וזמני כניסה ויציאה של שבתות, חגים וצומות" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon-precomposed.png?v=2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=2" />
+    <link rel="manifest" href="/manifest.json?v=5" />
+    <meta name="theme-color" content="#FAF9F6" id="theme-color-meta" />
+    <meta name="msapplication-TileColor" content="#FAF9F6" />
+    <meta name="msapplication-TileImage" content="/icon-192.png?v=2" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" id="apple-status-bar-meta" />
+    <meta name="apple-mobile-web-app-title" content="סידור מנחה וערבית" />
+    <meta name="application-name" content="סידור מנחה וערבית" />
+    <script>
+      (function() {
+        try {
+          localStorage.removeItem('siddur_theme_user_manual');
+          var bgMap = {
+            'classic': '#FAF9F6',
+            'blue-white': '#F8FAFC',
+            'antique': '#EFE6D5',
+            'pomegranate': '#FCF6F5',
+            'dark': '#12151E',
+            'sepia': '#F4EBD9',
+            'techelet': '#F0F5FA',
+            'bordeaux': '#1A0C13',
+            'oled': '#000000'
+          };
+          var darkThemes = { 'dark': true, 'bordeaux': true, 'oled': true };
+
+          var now = new Date();
+          var alotMin = parseInt(localStorage.getItem('siddur_auto_alot_min') || '', 10);
+          if (isNaN(alotMin)) alotMin = 5 * 60 + 15;
+
+          var autoTz = localStorage.getItem('siddur_auto_tz') || 'Asia/Jerusalem';
+          var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: autoTz,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          }).formatToParts(now);
+          var map = {};
+          for (var i = 0; i < parts.length; i++) {
+            map[parts[i].type] = parts[i].value;
+          }
+          var h = parseInt(map.hour, 10) % 24;
+          var m = parseInt(map.minute, 10);
+          var curMin = h * 60 + m;
+          var y = parseInt(map.year, 10);
+          var mo = parseInt(map.month, 10);
+          var d = parseInt(map.day, 10);
+
+          var autoThemeEnabled = localStorage.getItem('siddur_auto_theme') !== 'false';
+          var savedTheme = localStorage.getItem('siddur_theme');
+          var lastLight = localStorage.getItem('siddur_last_light_theme');
+          var fallbackLight = (lastLight && bgMap[lastLight] && !darkThemes[lastLight]) ? lastLight : 'classic';
+
+          var theme;
+          if (!autoThemeEnabled && savedTheme && bgMap[savedTheme]) {
+            theme = savedTheme;
+          } else {
+            var isBeforeAlot = curMin >= 0 && curMin < alotMin;
+            var isAfter21 = curMin >= 21 * 60;
+            var isNight = isBeforeAlot || isAfter21;
+
+            var fmtKey = function(yy, mm, dd) {
+              var dt = new Date(Date.UTC(yy, mm - 1, dd));
+              return dt.getUTCFullYear() + '-' + String(dt.getUTCMonth() + 1).padStart(2, '0') + '-' + String(dt.getUTCDate()).padStart(2, '0');
+            };
+
+            var winId = isNight
+              ? 'night-' + fmtKey(y, mo, isAfter21 ? d + 1 : d)
+              : 'day-' + fmtKey(y, mo, d);
+
+            var overrideWin = localStorage.getItem('siddur_theme_override_window');
+
+            if (overrideWin === winId && savedTheme && bgMap[savedTheme]) {
+              theme = savedTheme;
+            } else if (isNight) {
+              theme = (savedTheme && darkThemes[savedTheme]) ? savedTheme : 'dark';
+            } else {
+              theme = fallbackLight;
+            }
+          }
+
+          var isDark = Boolean(darkThemes[theme]);
+          var bg = bgMap[theme] || (isDark ? '#12151E' : '#FAF9F6');
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.backgroundColor = bg;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) meta.setAttribute('content', bg);
+          var barMeta = document.getElementById('apple-status-bar-meta');
+          if (barMeta) barMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Frank+Ruhl+Libre:wght@400;500;600;700;800;900&family=Noto+Serif+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-[#FAF9F6] dark:bg-[#12151E] text-[#1E2337] dark:text-[#EDE8DE] antialiased selection:bg-[#E8DFD1] selection:text-[#1E2337] min-h-dvh">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

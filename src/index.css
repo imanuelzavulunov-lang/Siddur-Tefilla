@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+  }
+
+  html {
+    background-color: #FAF9F6;
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  html.dark {
+    background-color: #12151E;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #1E2337;
+    font-family: 'Assistant', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  html[data-theme="classic"] {
+    background-color: #FAF9F6;
+  }
+  html[data-theme="classic"] body {
+    background-color: #FAF9F6;
+    color: #1E2337;
+  }
+
+  html[data-theme="blue-white"] {
+    background-color: #F7F9FC;
+  }
+  html[data-theme="blue-white"] body {
+    background-color: #F7F9FC;
+    color: #13264A;
+  }
+
+  html[data-theme="antique"] {
+    background-color: #EFE6D5;
+  }
+  html[data-theme="antique"] body {
+    background-color: #EFE6D5;
+    color: #2C221E;
+  }
+
+  html[data-theme="pomegranate"] {
+    background-color: #FCF6F5;
+  }
+  html[data-theme="pomegranate"] body {
+    background-color: #FCF6F5;
+    color: #4A1521;
+  }
+
+  html[data-theme="sepia"] {
+    background-color: #F4EBD9;
+  }
+  html[data-theme="sepia"] body {
+    background-color: #F4EBD9;
+    color: #2C1E11;
+  }
+
+  html[data-theme="techelet"] {
+    background-color: #F0F5FA;
+  }
+  html[data-theme="techelet"] body {
+    background-color: #F0F5FA;
+    color: #142334;
+  }
+
+  html[data-theme="dark"] {
+    background-color: #12151E;
+  }
+  html[data-theme="dark"] body {
+    background-color: #12151E;
+    color: #EDE8DE;
+  }
+
+  html[data-theme="bordeaux"] {
+    background-color: #1A0C13;
+  }
+  html[data-theme="bordeaux"] body {
+    background-color: #1A0C13;
+    color: #F6ECE8;
+  }
+
+  html[data-theme="oled"] {
+    background-color: #000000;
+  }
+  html[data-theme="oled"] body {
+    background-color: #000000;
+    color: #F5F5F5;
+  }
+
+  .antique-paper-surface {
+    background-color: #EFE6D5;
+    background-image:
+      radial-gradient(rgba(107, 36, 27, 0.022) 1px, transparent 0),
+      radial-gradient(rgba(110, 93, 79, 0.018) 1px, transparent 0),
+      linear-gradient(180deg, rgba(255, 251, 242, 0.22) 0%, rgba(223, 209, 184, 0.14) 100%);
+    background-size: 24px 24px, 17px 17px, 100% 100%;
+    background-position: 0 0, 8px 11px, 0 0;
+  }
+
+  .blue-white-surface {
+    background-color: #F7F9FC;
+  }
+
+  /* Prevent staggered color/blur flicker across hundreds of nodes when switching themes */
+  html.theme-switching *:not(.theme-switch-thumb),
+  html.theme-switching *:not(.theme-switch-thumb)::before,
+  html.theme-switching *:not(.theme-switch-thumb)::after {
+    transition: none !important;
+  }
+
+  /* Unified, smooth GPU cross-dissolve when switching themes */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 300ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #root {
+    height: 100%;
+    height: 100dvh;
+    min-height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Classic Standard Hebrew Siddur Font (Frank Ruhl Libre - the gold standard in traditional Siddurim) */
+.font-siddur {
+  font-family: 'Frank Ruhl Libre', 'FrankRuehl', 'Times New Roman', serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Noto Serif Hebrew - Dignified serif typography with crisp Hebrew Niqqud */
+.font-noto-serif {
+  font-family: 'Noto Serif Hebrew', 'Frank Ruhl Libre', serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Hadassah Traditional Sacred Font */
+.font-hadassah {
+  font-family: 'Hadassah', 'David Libre', 'Frank Ruhl Libre', serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Clean UI Sans-serif for titles & buttons */
+.font-assistant {
+  font-family: 'Assistant', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Crisp Hebrew vowel rendering without glyph jumping */
+.nikud-text {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-break: strict;
+  word-break: break-word;
+}
+
+/* Hide scrollbars for clean mobile feel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Spin Animations */
+@keyframes spinSlow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-on-hover:hover {
+  transform: rotate(45deg);
+  transition: transform 0.3s ease-out;
+}

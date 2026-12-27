@@ -1,0 +1,10 @@
+{
+  "name": "Remix סידור עדות המזרח - תפילון נייד",
+  "description": "סידור תפילה מודרני מותאם לנייד בנוסח עדות המזרח עם תפילות מנחה וערבית, זמני היום, זמני כניסה ויציאה של שבתות, חגים וצומות, ושינוי גודל גופן",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

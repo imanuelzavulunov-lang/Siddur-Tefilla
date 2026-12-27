@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Background Squircle Shadow -->
+    <filter id="appIconShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="20" stdDeviation="32" flood-color="#000000" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#000000" flood-opacity="0.05"/>
+    </filter>
+
+    <!-- Book Ground Shadow (Soft multi-layer occlusion) -->
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B2205" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#3B2205" stop-opacity="0.25"/>
+      <stop offset="75%" stop-color="#3B2205" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#3B2205" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Book 3D Ambient Filter -->
+    <filter id="bookDepth" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#331B03" flood-opacity="0.35"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1A0C01" flood-opacity="0.2"/>
+    </filter>
+
+    <filter id="starBevel" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#422805" flood-opacity="0.4"/>
+    </filter>
+
+    <!-- Metallic Gold Master Gradients -->
+    <!-- 1. Outer Cover Heavy 3D Gold -->
+    <linearGradient id="outerCoverGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3B648"/>
+      <stop offset="18%" stop-color="#FFEDB0"/>
+      <stop offset="36%" stop-color="#D19728"/>
+      <stop offset="52%" stop-color="#FCE58D"/>
+      <stop offset="70%" stop-color="#B57D18"/>
+      <stop offset="88%" stop-color="#FCEBB5"/>
+      <stop offset="100%" stop-color="#85560B"/>
+    </linearGradient>
+
+    <!-- 2. Page Rim Gold (Stacked page block thickness) -->
+    <linearGradient id="pageRimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEAA2"/>
+      <stop offset="15%" stop-color="#B68423"/>
+      <stop offset="30%" stop-color="#FFECA7"/>
+      <stop offset="50%" stop-color="#8C5F10"/>
+      <stop offset="70%" stop-color="#FFE793"/>
+      <stop offset="85%" stop-color="#A8751B"/>
+      <stop offset="100%" stop-color="#6E4508"/>
+    </linearGradient>
+
+    <!-- 3. Left Page Face Gradient -->
+    <linearGradient id="leftPageSurface" x1="100%" y1="30%" x2="0%" y2="70%">
+      <stop offset="0%" stop-color="#B88320"/>
+      <stop offset="10%" stop-color="#DEAE3D"/>
+      <stop offset="40%" stop-color="#FFECA0"/>
+      <stop offset="75%" stop-color="#E8B946"/>
+      <stop offset="100%" stop-color="#C79227"/>
+    </linearGradient>
+
+    <!-- 4. Right Page Face Gradient -->
+    <linearGradient id="rightPageSurface" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#B88320"/>
+      <stop offset="10%" stop-color="#DEAE3D"/>
+      <stop offset="40%" stop-color="#FFECA0"/>
+      <stop offset="75%" stop-color="#E8B946"/>
+      <stop offset="100%" stop-color="#C79227"/>
+    </linearGradient>
+
+    <!-- 5. Star of David Metallic Gradient -->
+    <linearGradient id="starGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9DB"/>
+      <stop offset="25%" stop-color="#F0BF48"/>
+      <stop offset="50%" stop-color="#FFEDB2"/>
+      <stop offset="75%" stop-color="#C0881D"/>
+      <stop offset="100%" stop-color="#794D0A"/>
+    </linearGradient>
+
+    <!-- 6. Spine Bracket Metallic -->
+    <linearGradient id="spineHinge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7D510C"/>
+      <stop offset="30%" stop-color="#E8BA45"/>
+      <stop offset="65%" stop-color="#FFF0BA"/>
+      <stop offset="100%" stop-color="#573404"/>
+    </linearGradient>
+
+    <!-- Text Lines Emboss -->
+    <linearGradient id="textLineShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8A5B12"/>
+      <stop offset="50%" stop-color="#AA7921"/>
+      <stop offset="100%" stop-color="#7A4C0B"/>
+    </linearGradient>
+
+    <!-- Sparkle Lens Flare -->
+    <radialGradient id="flareGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#FFF8D6" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#E5B842" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E5B842" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Clean White Backdrop -->
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+
+  <!-- iOS Squircle Icon Container -->
+  <g filter="url(#appIconShadow)">
+    <rect x="108" y="108" width="808" height="808" rx="196" ry="196" fill="#FFFFFF" stroke="#F5F3EF" stroke-width="1.5"/>
+  </g>
+
+  <!-- Ground Shadows Beneath Book -->
+  <ellipse cx="512" cy="732" rx="310" ry="46" fill="url(#groundShadow)"/>
+  <ellipse cx="512" cy="722" rx="240" ry="26" fill="#241201" opacity="0.22"/>
+
+  <!-- MAIN OPEN BOOK -->
+  <g filter="url(#bookDepth)">
+
+    <!-- 1. Thick Outer Golden Cover Binding -->
+    <!-- Left Cover -->
+    <path d="M512 718 L 226 636 Q 212 632 216 612 L 272 278 Q 276 258 298 264 L 512 332 Z" 
+          fill="url(#outerCoverGold)" stroke="#694308" stroke-width="3"/>
+    <!-- Right Cover -->
+    <path d="M512 718 L 798 636 Q 812 632 808 612 L 752 278 Q 748 258 726 264 L 512 332 Z" 
+          fill="url(#outerCoverGold)" stroke="#694308" stroke-width="3"/>
+
+    <!-- Cover Bevel Edge Highlights -->
+    <path d="M298 264 L 272 278 L 216 612 L 226 636" fill="none" stroke="#FFF5CB" stroke-width="2.5" opacity="0.85"/>
+    <path d="M726 264 L 752 278 L 808 612 L 798 636" fill="none" stroke="#FFF5CB" stroke-width="2.5" opacity="0.85"/>
+
+    <!-- 2. Gilded Edge Pages Thickness (Left & Right Bottom Rim) -->
+    <!-- Left Stack -->
+    <path d="M226 636 L 244 658 Q 252 668 268 673 L 508 742 L 512 718 L 268 646 Z" 
+          fill="url(#pageRimGrad)" stroke="#5C3605" stroke-width="2"/>
+    <path d="M216 612 L 236 638 L 244 658 L 226 636 Z" 
+          fill="url(#pageRimGrad)" stroke="#5C3605" stroke-width="2"/>
+    <!-- Left Stack Striations -->
+    <path d="M234 646 L 496 722" stroke="#422602" stroke-width="1.5" opacity="0.7"/>
+    <path d="M240 652 L 500 728" stroke="#FFF3B8" stroke-width="1.2" opacity="0.9"/>
+    <path d="M246 658 L 504 734" stroke="#422602" stroke-width="1.5" opacity="0.7"/>
+    <path d="M252 664 L 507 740" stroke="#FFF3B8" stroke-width="1.2" opacity="0.9"/>
+
+    <!-- Right Stack -->
+    <path d="M798 636 L 780 658 Q 772 668 756 673 L 516 742 L 512 718 L 756 646 Z" 
+          fill="url(#pageRimGrad)" stroke="#5C3605" stroke-width="2"/>
+    <path d="M808 612 L 788 638 L 780 658 L 798 636 Z" 
+          fill="url(#pageRimGrad)" stroke="#5C3605" stroke-width="2"/>
+    <!-- Right Stack Striations -->
+    <path d="M790 646 L 528 722" stroke="#422602" stroke-width="1.5" opacity="0.7"/>
+    <path d="M784 652 L 524 728" stroke="#FFF3B8" stroke-width="1.2" opacity="0.9"/>
+    <path d="M778 658 L 520 734" stroke="#422602" stroke-width="1.5" opacity="0.7"/>
+    <path d="M772 664 L 517 740" stroke="#FFF3B8" stroke-width="1.2" opacity="0.9"/>
+
+    <!-- 3. Open Inner Pages (Slightly curved sheets) -->
+    <!-- Left Page Leaf -->
+    <path d="M510 336 L 288 268 Q 272 263 268 281 L 226 614 Q 223 630 239 635 L 508 714 Q 510 716 510 336 Z" 
+          fill="url(#leftPageSurface)" stroke="#9E6E19" stroke-width="2.5"/>
+
+    <!-- Right Page Leaf -->
+    <path d="M514 336 L 736 268 Q 752 263 756 281 L 798 614 Q 801 630 785 635 L 516 714 Q 514 716 514 336 Z" 
+          fill="url(#rightPageSurface)" stroke="#9E6E19" stroke-width="2.5"/>
+
+    <!-- Decorative Gilded Margins Inset on Pages -->
+    <!-- Left Frame -->
+    <path d="M494 350 L 302 292 Q 288 288 285 301 L 248 594 Q 245 606 257 610 L 494 684" 
+          fill="none" stroke="#C9972E" stroke-width="2.8" opacity="0.8"/>
+
+    <!-- Right Frame -->
+    <path d="M530 350 L 722 292 Q 736 288 739 301 L 776 594 Q 779 606 767 610 L 530 684" 
+          fill="none" stroke="#C9972E" stroke-width="2.8" opacity="0.8"/>
+
+    <!-- Center Binding Gutter Valley -->
+    <path d="M504 332 Q 512 340 520 332 L 520 720 Q 512 730 504 720 Z" 
+          fill="#4A2B03" opacity="0.65"/>
+    <line x1="512" y1="334" x2="512" y2="718" stroke="#1F1001" stroke-width="2.5" opacity="0.8"/>
+
+    <!-- Center Spine Metal Clasp / Hinge Bracket at Base -->
+    <path d="M482 718 Q 512 744 542 718 Q 550 742 512 748 Q 474 742 482 718 Z" 
+          fill="url(#spineHinge)" stroke="#523104" stroke-width="3"/>
+
+    <!-- 4. Left Page Hebrew Prayer Lines (14 horizontal bars with authentic golden sheen) -->
+    <g fill="url(#textLineShine)">
+      <rect x="310" y="322" width="164" height="5.5" rx="2.7" transform="rotate(14.8 310 322)"/>
+      <rect x="305" y="344" width="172" height="5.5" rx="2.7" transform="rotate(14.8 305 344)"/>
+      <rect x="300" y="366" width="158" height="5.5" rx="2.7" transform="rotate(14.8 300 366)"/>
+      <rect x="295" y="388" width="178" height="5.5" rx="2.7" transform="rotate(14.8 295 388)"/>
+      <rect x="290" y="410" width="166" height="5.5" rx="2.7" transform="rotate(14.8 290 410)"/>
+      <rect x="285" y="432" width="180" height="5.5" rx="2.7" transform="rotate(14.8 285 432)"/>
+      <rect x="280" y="454" width="160" height="5.5" rx="2.7" transform="rotate(14.8 280 454)"/>
+      <rect x="275" y="476" width="176" height="5.5" rx="2.7" transform="rotate(14.8 275 476)"/>
+      <rect x="270" y="498" width="168" height="5.5" rx="2.7" transform="rotate(14.8 270 498)"/>
+      <rect x="265" y="520" width="178" height="5.5" rx="2.7" transform="rotate(14.8 265 520)"/>
+      <rect x="260" y="542" width="154" height="5.5" rx="2.7" transform="rotate(14.8 260 542)"/>
+      <rect x="255" y="564" width="172" height="5.5" rx="2.7" transform="rotate(14.8 255 564)"/>
+      <rect x="250" y="586" width="140" height="5.5" rx="2.7" transform="rotate(14.8 250 586)"/>
+      <rect x="245" y="608" width="116" height="5.5" rx="2.7" transform="rotate(14.8 245 608)"/>
+    </g>
+
+    <!-- 5. Right Page: 3D Interlaced Golden Star of David (Magen David) -->
+    <!-- Transformed to match perspective plane of right page (~ -14.8 deg) -->
+    <g transform="translate(635, 434) rotate(-14.8) scale(1.18)" filter="url(#starBevel)">
+      
+      <!-- Ambient Star Drop Shadow on Page -->
+      <polygon points="0,-85 74,43 -74,43" fill="none" stroke="#452803" stroke-width="16" opacity="0.4"/>
+      <polygon points="0,85 74,-43 -74,-43" fill="none" stroke="#452803" stroke-width="16" opacity="0.4"/>
+
+      <!-- Base Outer Triangle UP -->
+      <polygon points="0,-85 74,43 -74,43" 
+               fill="none" stroke="url(#starGoldGrad)" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="4"/>
+      <!-- Base Outer Triangle DOWN -->
+      <polygon points="0,85 74,-43 -74,-43" 
+               fill="none" stroke="url(#starGoldGrad)" stroke-width="14" stroke-linejoin="miter" stroke-miterlimit="4"/>
+
+      <!-- 3D Bevel Ridges (Ridge highlight lines) -->
+      <polygon points="0,-85 74,43 -74,43" 
+               fill="none" stroke="#FFF8D6" stroke-width="3.2" stroke-linejoin="miter" opacity="0.95"/>
+      <polygon points="0,-85 74,43 -74,43" 
+               fill="none" stroke="#573504" stroke-width="1.8" stroke-linejoin="miter" transform="translate(0, 1.8)" opacity="0.75"/>
+
+      <polygon points="0,85 74,-43 -74,-43" 
+               fill="none" stroke="#FFF8D6" stroke-width="3.2" stroke-linejoin="miter" opacity="0.95"/>
+      <polygon points="0,85 74,-43 -74,-43" 
+               fill="none" stroke="#573504" stroke-width="1.8" stroke-linejoin="miter" transform="translate(0, 1.8)" opacity="0.75"/>
+
+      <!-- Interlacing Woven Bridge Segments -->
+      <!-- Bridge 1 (Upper Right) -->
+      <path d="M 26,-19 L 48,-19 L 37,-38 Z" fill="url(#starGoldGrad)"/>
+      <line x1="23" y1="-16" x2="51" y2="-16" stroke="#FFF8D6" stroke-width="3"/>
+      <!-- Bridge 2 (Bottom Left) -->
+      <path d="M -26,19 L -48,19 L -37,38 Z" fill="url(#starGoldGrad)"/>
+      <line x1="-51" y1="16" x2="-23" y2="16" stroke="#FFF8D6" stroke-width="3"/>
+      <!-- Bridge 3 (Upper Left) -->
+      <path d="M -26,-19 L -48,-19 L -37,-38 Z" fill="url(#starGoldGrad)"/>
+      <line x1="-51" y1="-16" x2="-23" y2="-16" stroke="#FFF8D6" stroke-width="3"/>
+      <!-- Bridge 4 (Bottom Right) -->
+      <path d="M 26,19 L 48,19 L 37,38 Z" fill="url(#starGoldGrad)"/>
+      <line x1="23" y1="16" x2="51" y2="16" stroke="#FFF8D6" stroke-width="3"/>
+    </g>
+
+    <!-- Text Lines Below Star of David on Right Page (4 lines) -->
+    <g fill="url(#textLineShine)">
+      <rect x="552" y="544" width="162" height="5.5" rx="2.7" transform="rotate(-14.8 552 544)"/>
+      <rect x="556" y="566" width="148" height="5.5" rx="2.7" transform="rotate(-14.8 556 566)"/>
+      <rect x="560" y="588" width="126" height="5.5" rx="2.7" transform="rotate(-14.8 560 588)"/>
+      <rect x="564" y="610" width="98" height="5.5" rx="2.7" transform="rotate(-14.8 564 610)"/>
+    </g>
+
+    <!-- 6. Brilliant Sparkles / Glimmers (Accents) -->
+    <!-- Top-Left Sparkle -->
+    <g transform="translate(288, 412)">
+      <circle cx="0" cy="0" r="26" fill="url(#flareGlow)"/>
+      <path d="M0,-32 Q0,0 32,0 Q0,0 0,32 Q0,0 -32,0 Q0,0 0,-32 Z" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="4.5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Right Outer Edge Sparkle -->
+    <g transform="translate(742, 434)">
+      <circle cx="0" cy="0" r="28" fill="url(#flareGlow)"/>
+      <path d="M0,-34 Q0,0 34,0 Q0,0 0,34 Q0,0 -34,0 Q0,0 0,-34 Z" fill="#FFFFFF"/>
+      <circle cx="0" cy="0" r="5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Page Center Spine Glow -->
+    <g transform="translate(405, 622)">
+      <circle cx="0" cy="0" r="16" fill="url(#flareGlow)"/>
+      <path d="M0,-18 Q0,0 18,0 Q0,0 0,18 Q0,0 -18,0 Q0,0 0,-18 Z" fill="#FFFFFF"/>
+    </g>
+
+  </g>
+</svg>
